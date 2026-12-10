@@ -41,13 +41,20 @@ export const register: Register = (on) => {
     // TODO ファイルがあれば先頭だけ表示する。なければ読み込みが失敗するので無視する
     const todo = await $.fs.read(`${e.cwd}/${TODO_FILE}`).catch(() => undefined);
     if (todo !== undefined && todo.trim() !== "") {
-      const all = todo.trimEnd().split("\n");
-      lines.push("", `── ${TODO_FILE} ──`, ...all.slice(0, TODO_LINES));
+      // CRLF のファイルでも行末に \r が残らないようにする
+      const all = todo.trimEnd().split(/\r?\n/);
+      lines.push(`── ${TODO_FILE} ──`, ...all.slice(0, TODO_LINES));
       if (all.length > TODO_LINES) lines.push(`…（残り ${all.length - TODO_LINES} 行）`);
     }
 
-    // トランスクリプトに薄い文字で 1 行追加する（モデルには送られない）
-    $.ui.log(lines.join("\n"));
+    // トランスクリプトに薄い文字で追加する（モデルには送られない）。
+    // $.ui.log は 1 回で 1 行を出す API で、改行を含めると改行が U+FFFD (�) に
+    // 化けるので 1 行ずつ呼ぶ。複数行を 1 つのブロックで出す手段は $.ui.log にはない。
+    // まとめて表示したい場合は、$.session.append で名前付きの system 行
+    // (name: "session-greeting.greeting") を足し、ui.render の
+    // { plugin: "session-greeting", component: "greeting" } で自前に描画する方法がある。
+    // ただしその行はトランスクリプトのファイルに保存され、--resume で再開すると残る。
+    for (const line of lines) $.ui.log(line);
 
     return next(e);
   });

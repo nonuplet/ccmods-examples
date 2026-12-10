@@ -69,11 +69,21 @@ test("TODO.md があれば先頭 10 行を表示する", async ($, on) => {
 
   await $.session.start(start);
 
-  const lines = logged[0]!.split("\n");
-  expect(lines[2]).toBe("── TODO.md ──");
-  expect(lines[3]).toBe("- [ ] task 1");
-  expect(lines[12]).toBe("- [ ] task 10");
-  expect(lines[13]).toBe("…（残り 2 行）");
+  // 1 行ずつ別々に log される（改行を含む文字列は渡さない）
+  expect(logged.length).toBe(13);
+  expect(logged.some((l) => l.includes("\n"))).toBe(false);
+  expect(logged[1]).toBe("── TODO.md ──");
+  expect(logged[2]).toBe("- [ ] task 1");
+  expect(logged[11]).toBe("- [ ] task 10");
+  expect(logged[12]).toBe("…（残り 2 行）");
+});
+
+test("CRLF の TODO.md でも行末に \\r が残らない", async ($, on) => {
+  const { logged } = setup(on, "foo\r\nbar\r\n");
+
+  await $.session.start(start);
+
+  expect(logged).toEqual(["このディレクトリでの最初のセッションです", "── TODO.md ──", "foo", "bar"]);
 });
 
 test("対話でないセッションでは何も表示しない", async ($, on) => {
