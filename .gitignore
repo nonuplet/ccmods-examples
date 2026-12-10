@@ -80,3 +80,4 @@ result-*
 ### Project Settings
 tmp/
 mods/*/.claude-plugin/types/
+mods/*/tsconfig.json
