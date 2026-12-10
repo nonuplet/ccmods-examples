@@ -19,6 +19,7 @@ mods/<mod-name>/                  # 1 mod = 1 プラグイン
 | --- | --- | --- |
 | [tool-status](mods/tool-status) | 直前に呼ばれたツール名と呼び出し回数をステータスラインに表示する | `tool.call`, `$.ui.status` |
 | [dice](mods/dice) | `/dice 2d6+1` のように打つとサイコロを振って結果を表示する | `session.start`, `$.command.register`, `command.run` |
+| [session-greeting](mods/session-greeting) | セッション開始時に、前回の終了からの経過時間と `TODO.md` の先頭を表示する | `session.start`, `session.end`, `$.store`, `$.fs.read`, `$.ui.log` |
 
 ## インストール
 

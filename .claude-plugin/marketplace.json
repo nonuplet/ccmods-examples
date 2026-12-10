@@ -14,6 +14,11 @@
       "name": "dice",
       "source": "./mods/dice",
       "description": "/dice コマンドでサイコロを振る（例: /dice 2d6+1）"
+    },
+    {
+      "name": "session-greeting",
+      "source": "./mods/session-greeting",
+      "description": "セッション開始時に、前回の終了からの経過時間と TODO.md の先頭を表示する"
     }
   ]
 }
