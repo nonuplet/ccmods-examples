@@ -2,3 +2,12 @@ root = true
 
 [*]
 end_of_line = lf
+indent_style = space
+indent_size = 2
+tab_width = 2
+insert_final_newline = true
+trim_trailing_whitespace = true
+
+# TypeScript だけ指定したい場合（[*] と同じなら省略可）
+[*.{ts,tsx,js,jsx,mjs,cjs}]
+indent_size = 2
