@@ -1,0 +1,14 @@
+{
+  "name": "ccmods-examples",
+  "owner": {
+    "name": "kokonoe"
+  },
+  "description": "Claude Code Mods の実装サンプル集。各 mod を個別にインストールして試せる。",
+  "plugins": [
+    {
+      "name": "tool-status",
+      "source": "./mods/tool-status",
+      "description": "直前に呼ばれたツール名と呼び出し回数をステータスラインに表示する"
+    }
+  ]
+}

@@ -1,0 +1,8 @@
+{
+  "name": "tool-status",
+  "version": "0.1.0",
+  "description": "直前に呼ばれたツール名と呼び出し回数をステータスラインに表示する",
+  "author": {
+    "name": "kokonoe"
+  }
+}

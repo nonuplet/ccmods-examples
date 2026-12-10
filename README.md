@@ -1,3 +1,49 @@
 # ccmods-examples
 
 Claude Code Mods のテスト用リポジトリです。
+
+## 構成
+
+```
+.claude-plugin/marketplace.json   # 全 mod を列挙する marketplace
+mods/<mod-name>/                  # 1 mod = 1 プラグイン
+  .claude-plugin/plugin.json
+  hooks/hooks.json
+  hooks/register.ts(x)
+```
+
+## Mod 一覧
+
+| Mod | 内容 | 主な API |
+| --- | --- | --- |
+| [tool-status](mods/tool-status) | 直前に呼ばれたツール名と呼び出し回数をステータスラインに表示する | `tool.call`, `$.ui.status` |
+
+## インストール
+
+GitHub から入れる場合は、Claude Code のプロンプトで次を実行します。
+
+```
+/plugin install tool-status --marketplace nonuplet/ccmods-examples
+```
+
+## 開発
+
+1 つの mod だけをその場で読み込んで試す（保存すると自動でリロードされる）:
+
+```bash
+claude --plugin-dir ./mods/tool-status
+```
+
+ローカルの marketplace として追加し、mod ごとにインストールして試す（編集後は `/reload-plugins` で反映）:
+
+```bash
+claude plugin marketplace add ./
+claude plugin install tool-status@ccmods-examples
+```
+
+検証:
+
+```bash
+claude plugin validate .                  # marketplace と全 mod
+claude plugin validate mods/tool-status   # mod 単体
+```
