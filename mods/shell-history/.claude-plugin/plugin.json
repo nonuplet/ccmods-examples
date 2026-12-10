@@ -1,0 +1,9 @@
+{
+  "name": "shell-history",
+  "version": "0.1.0",
+  "description": "Claude が Bash で実行したコマンドを、結果と所要時間付きでペインに一覧表示する",
+  "author": {
+    "name": "kokonoe"
+  },
+  "types": "./types/index.d.ts"
+}
