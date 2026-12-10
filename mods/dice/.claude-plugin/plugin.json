@@ -1,0 +1,8 @@
+{
+  "name": "dice",
+  "version": "0.1.0",
+  "description": "/dice コマンドでサイコロを振る（例: /dice 2d6+1）",
+  "author": {
+    "name": "kokonoe"
+  }
+}

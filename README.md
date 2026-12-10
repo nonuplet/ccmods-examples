@@ -9,7 +9,8 @@ Claude Code Mods のテスト用リポジトリです。
 mods/<mod-name>/                  # 1 mod = 1 プラグイン
   .claude-plugin/plugin.json
   hooks/hooks.json
-  hooks/register.ts(x)
+  hooks/<mod-name>.ts(x)
+  hooks/<mod-name>.test.ts       # 任意。claude plugin test で実行
 ```
 
 ## Mod 一覧
@@ -17,6 +18,7 @@ mods/<mod-name>/                  # 1 mod = 1 プラグイン
 | Mod | 内容 | 主な API |
 | --- | --- | --- |
 | [tool-status](mods/tool-status) | 直前に呼ばれたツール名と呼び出し回数をステータスラインに表示する | `tool.call`, `$.ui.status` |
+| [dice](mods/dice) | `/dice 2d6+1` のように打つとサイコロを振って結果を表示する | `session.start`, `$.command.register`, `command.run` |
 
 ## インストール
 
@@ -46,4 +48,5 @@ claude plugin install tool-status@ccmods-examples
 ```bash
 claude plugin validate .                  # marketplace と全 mod
 claude plugin validate mods/tool-status   # mod 単体
+claude plugin test mods/dice              # テストのある mod
 ```

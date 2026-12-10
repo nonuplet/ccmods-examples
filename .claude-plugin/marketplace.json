@@ -9,6 +9,11 @@
       "name": "tool-status",
       "source": "./mods/tool-status",
       "description": "直前に呼ばれたツール名と呼び出し回数をステータスラインに表示する"
+    },
+    {
+      "name": "dice",
+      "source": "./mods/dice",
+      "description": "/dice コマンドでサイコロを振る（例: /dice 2d6+1）"
     }
   ]
 }
