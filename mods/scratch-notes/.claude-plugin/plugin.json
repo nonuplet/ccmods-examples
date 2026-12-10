@@ -1,0 +1,9 @@
+{
+  "name": "scratch-notes",
+  "version": "0.1.0",
+  "description": "/note でメモを溜めて横のペインに表示し、ボタンで入力欄に流し込む",
+  "author": {
+    "name": "kokonoe"
+  },
+  "types": "./types/index.d.ts"
+}

@@ -19,6 +19,11 @@
       "name": "session-greeting",
       "source": "./mods/session-greeting",
       "description": "セッション開始時に、前回の終了からの経過時間と TODO.md の先頭を表示する"
+    },
+    {
+      "name": "scratch-notes",
+      "source": "./mods/scratch-notes",
+      "description": "/note でメモを溜めて横のペインに表示し、ボタンで入力欄に流し込む"
     }
   ]
 }

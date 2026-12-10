@@ -11,6 +11,7 @@ mods/<mod-name>/                  # 1 mod = 1 プラグイン
   hooks/hooks.json
   hooks/<mod-name>.ts(x)
   hooks/<mod-name>.test.ts       # 任意。claude plugin test で実行
+  types/index.d.ts               # 任意。$.state を使う mod の型定義 (plugin.json の "types")
 ```
 
 ## Mod 一覧
@@ -20,6 +21,7 @@ mods/<mod-name>/                  # 1 mod = 1 プラグイン
 | [tool-status](mods/tool-status) | 直前に呼ばれたツール名と呼び出し回数をステータスラインに表示する | `tool.call`, `$.ui.status` |
 | [dice](mods/dice) | `/dice 2d6+1` のように打つとサイコロを振って結果を表示する | `session.start`, `$.command.register`, `command.run` |
 | [session-greeting](mods/session-greeting) | セッション開始時に、前回の終了からの経過時間と `TODO.md` の先頭を表示する | `session.start`, `session.end`, `$.store`, `$.fs.read`, `$.ui.log` |
+| [scratch-notes](mods/scratch-notes) | `/note 〇〇` でメモを溜めて横のペインに表示し、ボタンで入力欄に流し込んだり消したりする。メモはプロジェクトごとに次回以降も残る | `ui.render` (Pane), `$.ui.open`, `atom`, `$.prompt.fill`, `$.store` |
 
 ## インストール
 
